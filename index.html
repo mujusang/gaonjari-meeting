@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가온자리 모임 기록</title>
+<meta name="description" content="최용선 원장님 모임의 강의·처방·치험례 정리본을 날짜별로 모아 두는 가온자리 아카이브입니다.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#f8f3e6">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="가온자리 모임 기록">
+<meta property="og:description" content="모임 정리본을 날짜별로 모아 두는 아카이브입니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body class="locked">
+
+<div id="lockWrap" class="lock" aria-hidden="false">
+  <form id="lockForm" class="lock-card" autocomplete="off" novalidate>
+    <span class="lock-mark" aria-hidden="true"><img src="assets/gaonjari-mark-white.png" alt="" width="30" height="30"></span>
+    <h1>가온자리 모임 기록</h1>
+    <p class="lock-sub">최용선 원장님 모임 정리 아카이브 · 관계자 전용</p>
+
+    <label class="lock-label" for="lockPw">비밀번호</label>
+    <input id="lockPw" name="pw" type="password" placeholder="비밀번호를 입력하세요" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="비밀번호">
+    <button type="submit" id="lockOpen" class="lock-open">열기</button>
+    <p id="lockMsg" class="lock-msg" role="status" aria-live="polite"></p>
+    <p class="lock-foot">한 번 열어 두면 이 브라우저에서는 다시 묻지 않습니다.</p>
+  </form>
+</div>
+
+<div class="app">
+
+  <aside id="side" class="side">
+    <div class="side-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/gaonjari-mark-white.png" alt="" width="24" height="24"></span>
+        <span class="brand-txt">
+          <strong>가온자리 모임 기록</strong>
+          <em>최용선 원장님 모임 정리 아카이브</em>
+        </span>
+      </a>
+
+      <div class="side-search">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="sessSearch" type="search" placeholder="회차 검색 (날짜·제목)" aria-label="회차 검색" autocomplete="off">
+      </div>
+
+      <nav class="sess-nav" aria-label="회차 목록">
+        <p class="side-label">회차</p>
+        <ul id="sessList" class="sess-list"></ul>
+      </nav>
+
+      <nav class="toc" aria-label="이 회차 목차">
+        <p class="side-label">이 회차 목차</p>
+        <ol id="tocList" class="toc-list"></ol>
+      </nav>
+
+      <p class="side-foot">
+        한 회차는 정리본 한 편으로 쌓입니다.<br>
+        다음 모임 정리본이 오면 같은 자리에 날짜만 더해 붙습니다.
+      </p>
+    </div>
+  </aside>
+
+  <div id="scrim" class="scrim" aria-hidden="true"></div>
+
+  <main class="main">
+    <div id="toolbar" class="toolbar">
+      <button id="menuBtn" class="icon-btn" type="button" aria-label="회차·목차 열기">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>목차</span>
+      </button>
+
+      <div class="find">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="findInput" type="text" placeholder="이 회차에서 찾기" aria-label="이 회차에서 찾기" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <span id="findCount" class="find-count" aria-live="polite"></span>
+        <button id="findPrev" class="find-btn" type="button" aria-label="이전 결과" hidden>↑</button>
+        <button id="findNext" class="find-btn" type="button" aria-label="다음 결과" hidden>↓</button>
+        <button id="findClear" class="find-btn" type="button" aria-label="찾기 지우기" hidden>✕</button>
+      </div>
+
+      <button id="printBtn" class="icon-btn prt" type="button">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 7V3h8v4M5 15H3.5A1.5 1.5 0 012 13.5V9a2 2 0 012-2h12a2 2 0 012 2v4.5A1.5 1.5 0 0116.5 15H15M5 12h10v5H5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span>인쇄</span>
+      </button>
+
+      <button id="lockNow" class="icon-btn lock-now" type="button" title="잠그기 — 이 브라우저에 저장한 열쇠를 지웁니다">
+        <span aria-hidden="true">🔒</span>
+        <span>잠그기</span>
+      </button>
+    </div>
+
+    <div class="stage">
+      <article id="doc" class="doc" aria-live="polite">
+        <div class="state">정리본을 불러오는 중입니다.</div>
+      </article>
+    </div>
+
+    <footer class="foot">
+      <p>가온자리 모임 기록 — 모임 정리본을 날짜별로 모아 두는 곳입니다. 정리: 박종익 원장.</p>
+      <p>검색 엔진에는 잡히지 않도록 해 두었습니다. 주소를 아는 분께만 보내 주십시오.</p>
+    </footer>
+  </main>
+</div>
+
+<noscript>
+  <div style="max-width:680px;margin:40px auto;padding:20px;font-family:sans-serif;line-height:1.7">
+    <h1 style="font-size:20px">가온자리 모임 기록</h1>
+    <p>이 페이지는 자바스크립트로 정리본을 불러옵니다. 브라우저 설정에서 자바스크립트를 켜고 다시 열어 주십시오.</p>
+  </div>
+</noscript>
+
+<script src="md.js"></script>
+<script src="lock.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
